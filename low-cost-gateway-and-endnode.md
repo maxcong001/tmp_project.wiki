@@ -50,6 +50,7 @@ Status:
 *    Data: approx. millis (16-bit) after which the message will be processed
 *    Not supported. MCFLAG must be low, since no further response is expected <<< TODO
 *    Data: N/A
+
 #PROPERTY Commands
 ##PROPERTY_GET Command
 ###Byte 	Parameter 	Description
