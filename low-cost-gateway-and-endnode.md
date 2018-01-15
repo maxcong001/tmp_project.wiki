@@ -1,8 +1,9 @@
 # L7 Payload Structure
-### Byte 	Parameter 	Description
-0 	  	Command sequence number
-1 	  	Command identifier
-2-N 	  	Command-specific data
+
+### Byte 	|Parameter	Description
+0 	  	|Command sequence number
+1 	  	|Command identifier
+2-N 	  	|Command-specific data
 Command Seq notes:
 * Values [0-127] signify a command sequence number
 * Bit 7 set to high to denote that more response will follow. Bit 7 will further be referred to as MCFLAG (Multi-Command Flag) 
