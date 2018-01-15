@@ -1,4 +1,4 @@
-#L7 Payload Structure
+# L7 Payload Structure
 ### Byte 	Parameter 	Description
 0 	  	Command sequence number
 1 	  	Command identifier
@@ -12,7 +12,7 @@ Command ID notes:
 * Bit 7 set to high to denote that the request is related to the command's meta information. Bit 7 will further be referred to as METAFLAG
 * For the Meshwork-defined commands, the METAFLAG is only valid for PROPERTY_GET and PROPERTY_REP commands. Its usage elsewhere must result in ACK(Invalid)
 * Command ID values [0-31] are reserved for Meshwork.
-###L7 Payload Commands
+### L7 Payload Commands
 Only the following commands are defined by Meshwork. Custom commands can be added and handled by subclasses, as long as they reside outside of the Meshwork-reserved command range.
 ## Generic Commands - Required
 * ACK: mandatory immediate response to PROPERTY_GET, PROPERTY_SET, and META_XXX_GET
@@ -22,23 +22,24 @@ Only the following commands are defined by Meshwork. Custom commands can be adde
 * PROPERTY_SET
 * PROPERTY_INIT_REQ
 * PROPERTY_INIT_RSP
-##META Commands - Recommended
+## META Commands - Recommended
 These are not mandatory, but highly recommended:
-*META_DEVICE_GET
-*META_DEVICE_REP
-*META_CLUSTER_GET
-*META_CLUSTER_REP
-*META_ENDPOINT_GET
-*META_ENDPOINT_REP
+* META_DEVICE_GET
+* META_DEVICE_REP
+* META_CLUSTER_GET
+* META_CLUSTER_REP
+* META_ENDPOINT_GET
+* META_ENDPOINT_REP
 The reason why these are not required is to reduce the code size in wall-gardened environments, where cluster definitions and IDs are hard-coded at both the data producer and the consumer.
-#Command Specification
-##Generic Commands
-###ACK Command
-###Byte 	Parameter 	Description
+# Command Specification
+## Generic Commands
+### ACK Command
+### Byte 	Parameter 	Description
 0 	  	Command sequence number
 1 	ACK 	Message acknowledge
 2 	  	Message status
 3-N 	  	Status-specific data (optional)
+
 Status:
 *    Processed. MCFLAG must be low, since no further response is expected
 *    Data: N/A
@@ -51,22 +52,22 @@ Status:
 *    Not supported. MCFLAG must be low, since no further response is expected <<< TODO
 *    Data: N/A
 
-#PROPERTY Commands
-##PROPERTY_GET Command
-###Byte 	Parameter 	Description
+# PROPERTY Commands
+## PROPERTY_GET Command
+### Byte 	Parameter 	Description
 0 	  	Command sequence number
 1 	PROPERTY_GET 	Get a property value
 2 	  	Cluster number
 3 	  	Endpoint number
-##PROPERTY_REP Command
-###Byte 	Parameter 	Description
+## PROPERTY_REP Command
+### Byte 	Parameter 	Description
 0 	  	Command sequence number
 1 	PROPERTY_REP 	Report a property value
 2 	  	Cluster number
 3 	  	Endpoint number
 4-N 	  	Endpoint type/subtype-specific data
-##PROPERTY_SET Command
-###Byte 	Parameter 	Description
+## PROPERTY_SET Command
+### Byte 	Parameter 	Description
 0 	  	Command sequence number
 1 	PROPERTY_SET 	Set a property value
 2 	  	Cluster number
