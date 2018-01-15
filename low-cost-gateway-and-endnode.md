@@ -33,7 +33,7 @@ These are not mandatory, but highly recommended:
 * META_CLUSTER_GET
 * META_CLUSTER_REP
 * META_ENDPOINT_GET
-* META_ENDPOINT_REP
+* META_ENDPOINT_REP   
 The reason why these are not required is to reduce the code size in wall-gardened environments, where cluster definitions and IDs are hard-coded at both the data producer and the consumer.
 # Command Specification
 ## Generic Commands
@@ -78,6 +78,32 @@ Byte 	|Parameter| 	Description
 ---- | ---|---
 0 	 | 	|Command sequence number
 1 	|PROPERTY_SET| 	Set a property value
+2 	 | 	|Cluster number
+3 	  |	|Endpoint number
+4-N |	  	|Endpoint type/subtype-specific data
+
+
+
+## PROPERTY_INIT_SET
+Byte 	|Parameter| 	Description
+---- | ---|---
+0 	 | 	|Command sequence number
+1 	|PROPERTY_INIT_SET| 	init request
+2 	 | 	|Cluster number
+3 	  |	|Endpoint number
+4-N |	  	|Endpoint type/subtype-specific data
+
+Endpoint type/subtype-specific data :
+this part contains
+* the endpoint type : such as SPI, I2C, uart....
+* subtype-specific date : such as NRF24l01, cc2530, sx1278.... 
+* the endpoint detail infomation include pin assignment and other arguments that needs for the initial phase.
+
+## PROPERTY_INIT_RSP
+Byte 	|Parameter| 	Description
+---- | ---|---
+0 	 | 	|Command sequence number
+1 	|PROPERTY_INIT_RSP| 	init request
 2 	 | 	|Cluster number
 3 	  |	|Endpoint number
 4-N |	  	|Endpoint type/subtype-specific data
