@@ -46,8 +46,28 @@ Status:
 *    Data: N/A
 *    Forbidden. MCFLAG must be low, since no further response is expected
 *    Data: N/A
-    Scheduled: scheduled for processing. MCFLAG must be high, as the sender should expect a response
-    Data: approx. millis (16-bit) after which the message will be processed
-    Not supported. MCFLAG must be low, since no further response is expected <<< TODO
-    Data: N/A
-
+*    Scheduled: scheduled for processing. MCFLAG must be high, as the sender should expect a response
+*    Data: approx. millis (16-bit) after which the message will be processed
+*    Not supported. MCFLAG must be low, since no further response is expected <<< TODO
+*    Data: N/A
+#PROPERTY Commands
+##PROPERTY_GET Command
+###Byte 	Parameter 	Description
+0 	  	Command sequence number
+1 	PROPERTY_GET 	Get a property value
+2 	  	Cluster number
+3 	  	Endpoint number
+##PROPERTY_REP Command
+###Byte 	Parameter 	Description
+0 	  	Command sequence number
+1 	PROPERTY_REP 	Report a property value
+2 	  	Cluster number
+3 	  	Endpoint number
+4-N 	  	Endpoint type/subtype-specific data
+##PROPERTY_SET Command
+###Byte 	Parameter 	Description
+0 	  	Command sequence number
+1 	PROPERTY_SET 	Set a property value
+2 	  	Cluster number
+3 	  	Endpoint number
+4-N 	  	Endpoint type/subtype-specific data
