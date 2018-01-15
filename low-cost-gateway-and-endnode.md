@@ -107,3 +107,94 @@ Byte 	|Parameter| 	Description
 2 	 | 	|Cluster number
 3 	  |	|Endpoint number
 4-N |	  	|Endpoint type/subtype-specific data
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##META_DEVICE_REP Command
+Byte| 	Parameter| 	Description
+---|---|---
+0 	||	Command sequence number
+1 	|META_DEVICE_REP| 	Report device metadata information
+2 		||Device type
+3 		||Device subtype
+4 		||Number of clusters
+5-N 		||Additional device data. Reserved
+
+MCFLAG must be set for all but the last message in the series if META_DEVICE_GET has Flags 7b and/or 6b set.
+##META_CLUSTER_GET Command
+Byte| 	Parameter |	Description
+---|---|---
+0 	||	Command sequence number
+1 	|META_CLUSTER_GET |	Required metadata information
+2 		||Additional request flags
+3 		||Cluster number
+
+Cluster:
+
+    0xFF: Return information for all Clusters. META_DEVICE_REP will be followed by META_CLUSTER_REP for all contained clusters. Flag 6b must be set
+    0x00-0xFE: A valid cluster number
+
+Flags:
+
+    7b: Return information for all Endpoints (only if 0b set). Each META_CLUSTER_REP will be followed by META_ENDPOINT_REP for all contained endpoints
+    6b: Return information for all Clusters
+    0-6b: Reserved/ignored
+
+##META_CLUSTER_REP Command
+Byte| 	Parameter| 	Description
+---|---|---
+0 	||	Command sequence number
+1 	|META_CLUSTER_REP| 	Report metadata information
+2 	||	Cluster number
+3 	||	Cluster type
+4 	||	Cluster subtype
+5 	||	Total number of endpoints
+
+MCFLAG must be set for all but the last message in the series if META_CLUSTER_REP has Flags 7b and/or 6b set.
+##META_ENDPOINT_GET Command
+Byte| 	Parameter| 	Description
+---|---|---
+0 	||	Command sequence number
+1 	|META_ENDPOINT_GET| 	Required metadata information
+2 	||	Additional request flags
+3 	||	Cluster number
+4 	||	Endpoint number
+
+Cluster:
+
+    0x00-0xFE: A valid cluster number
+
+Flags:
+
+    7b: Return information for all Endpoints (only if 0b set)
+    0-6b: Reserved/ignored
+
+##META_ENDPOINT_REP Command
+---|---|---
+Byte 	|Parameter| 	Description
+0 		||Command sequence number
+1 	|META_ENDPOINT_REP| 	Report metadata information
+2 		||Cluster number
+3 		||Endpoint number
+4-5 		||Endpoint type
+6-7 		||Unit type for the endpoint values
+
+MCFLAG must be set for all but the last message in the series if META_ENDPOINT_REP has Flags 7b and/or 6b set.
+
+Endpoint Type values [0x0000-0x7FFF] are reserved for Meshwork. Unit Type values [0x0000-0x7FFF] are reserved for Meshwork.
