@@ -1,11 +1,11 @@
 # L7 Payload Structure
 
 
-Byte 	|Parameter	Description   
----- | ---
-0     	  	|Command sequence number     
-1 	  	|Command identifier    
-2-N 	  	|Command-specific data    
+Byte 	|Parameter	|Description   
+---- | ---|---
+0     	  |	|Command sequence number     
+1 	  	||Command identifier    
+2-N 	  	|| Command-specific data    
 
 Command Seq notes:
 * Values [0-127] signify a command sequence number
@@ -38,12 +38,12 @@ The reason why these are not required is to reduce the code size in wall-gardene
 # Command Specification
 ## Generic Commands
 ### ACK Command
-Byte 	|Parameter 	Description
----- | ---
-0 	 | 	Command sequence number
-1 	ACK| 	Message acknowledge
-2 	 | 	Message status
-3-N 	  |	Status-specific data (optional)
+Byte 	|Parameter |	Description
+---- | ---|---
+0 	 | 	|Command sequence number
+1 	|ACK| 	Message acknowledge
+2 	 || 	Message status
+3-N 	  ||	Status-specific data (optional)
 
 Status:
 *    Processed. MCFLAG must be low, since no further response is expected
@@ -59,25 +59,25 @@ Status:
 
 # PROPERTY Commands
 ## PROPERTY_GET Command
-Byte 	|Parameter 	Description
----- | ---
-0| 	  	Command sequence number
-1 |	PROPERTY_GET 	Get a property value
-2 	|  	Cluster number
-3 	 | 	Endpoint number
+Byte 	|Parameter| 	Description
+---- | ---|---
+0| 	  	|Command sequence number
+1 |	PROPERTY_GET| 	Get a property value
+2 	|  	|Cluster number
+3 	 | 	|Endpoint number
 ## PROPERTY_REP Command
-Byte 	|Parameter 	Description
----- | ---
-0 	 | 	Command sequence number
-1 	|PROPERTY_REP 	Report a property value
-2 	 | 	Cluster number
-3 	  |	Endpoint number
-4-N 	  	|Endpoint type/subtype-specific data
+Byte 	|Parameter| 	Description
+---- | ---|---
+0 	 | 	|Command sequence number
+1 	|PROPERTY_REP| 	Report a property value
+2 	 | 	|Cluster number
+3 	  |	|Endpoint number
+4-N 	  	||Endpoint type/subtype-specific data
 ## PROPERTY_SET Command
-Byte 	|Parameter 	Description
----- | ---
-0 	 | 	Command sequence number
-1 	PROPERTY_SET| 	Set a property value
-2 	  	|Cluster number
-3 	  	|Endpoint number
-4-N 	  	|Endpoint type/subtype-specific data
+Byte 	|Parameter| 	Description
+---- | ---|---
+0 	 | 	|Command sequence number
+1 	|PROPERTY_SET| 	Set a property value
+2 	 | 	|Cluster number
+3 	  |	|Endpoint number
+4-N |	  	|Endpoint type/subtype-specific data
