@@ -67,7 +67,7 @@ Flood Info = Discovered Node Count X | Flood Src ID | … | Flood Dst ID
 - Flood: specifies only Flood Src and Flood Dst nodes, and sends the message as broadcast
 - ACK: a bitflag defining a network-level ACK message for the above modes. ACK messages are created by the Dst node and sent back to Dst. When delivering Direct ACK the message is sent as a direct singlecast. For Routed ACK the entire route and order or nodes is preserved as in the original singlecast, but the intermediate hops resend the message to the next hop in the route in the reverse order (from Routed Dst to Routed Src). An ACK for the Flood delivery is always sent as a Routed ACK by using the route from the flood discovery
 
-##L3: Direct Mode
+## L3: Direct Mode
 
 - If Src and Dst are within direct range the sender may decide to use Direct delivery
 - In this mode Direct Info is currently defined as empty (no bytes) as no additional network control information is needed
@@ -75,7 +75,7 @@ Flood Info = Discovered Node Count X | Flood Src ID | … | Flood Dst ID
 - Direct mode can also be used for broadcast messages, which will be handled only within direct range (no routing). In this case Dst ID is set to 0xFF and no ACK is expected
 
 In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message and one ACK:
-![direct](https://maxcong001.github.io/images/L3_Direct.png)
+![direct](https://maxcong001.github.io/tmp_project/images/L3_Direct.png)
 
 
 (1) Singlecast:
