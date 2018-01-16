@@ -75,8 +75,8 @@ Flood Info = Discovered Node Count X | Flood Src ID | … | Flood Dst ID
 - Direct mode can also be used for broadcast messages, which will be handled only within direct range (no routing). In this case Dst ID is set to 0xFF and no ACK is expected
 
 In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message and one ACK:
+![direct](https://maxcong001.github.io/images/L3_Direct.png)
 
-Direct
 
 (1) Singlecast:
 0xCO5A | 0x05 | 0x00 | Direct | L3 Payload
