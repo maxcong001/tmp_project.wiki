@@ -126,7 +126,7 @@ Byte 	|Parameter| 	Description
 
 
 
-##META_DEVICE_REP Command
+## META_DEVICE_REP Command
 Byte| 	Parameter| 	Description
 ---|---|---
 0 	||	Command sequence number
@@ -137,7 +137,7 @@ Byte| 	Parameter| 	Description
 5-N 		||Additional device data. Reserved
 
 MCFLAG must be set for all but the last message in the series if META_DEVICE_GET has Flags 7b and/or 6b set.
-##META_CLUSTER_GET Command
+## META_CLUSTER_GET Command
 Byte| 	Parameter |	Description
 ---|---|---
 0 	||	Command sequence number
@@ -146,17 +146,15 @@ Byte| 	Parameter |	Description
 3 		||Cluster number
 
 Cluster:
-
     0xFF: Return information for all Clusters. META_DEVICE_REP will be followed by META_CLUSTER_REP for all contained clusters. Flag 6b must be set
     0x00-0xFE: A valid cluster number
 
 Flags:
-
     7b: Return information for all Endpoints (only if 0b set). Each META_CLUSTER_REP will be followed by META_ENDPOINT_REP for all contained endpoints
     6b: Return information for all Clusters
     0-6b: Reserved/ignored
 
-##META_CLUSTER_REP Command
+## META_CLUSTER_REP Command
 Byte| 	Parameter| 	Description
 ---|---|---
 0 	||	Command sequence number
@@ -167,7 +165,7 @@ Byte| 	Parameter| 	Description
 5 	||	Total number of endpoints
 
 MCFLAG must be set for all but the last message in the series if META_CLUSTER_REP has Flags 7b and/or 6b set.
-##META_ENDPOINT_GET Command
+## META_ENDPOINT_GET Command
 Byte| 	Parameter| 	Description
 ---|---|---
 0 	||	Command sequence number
@@ -177,17 +175,16 @@ Byte| 	Parameter| 	Description
 4 	||	Endpoint number
 
 Cluster:
-
     0x00-0xFE: A valid cluster number
 
 Flags:
-
     7b: Return information for all Endpoints (only if 0b set)
     0-6b: Reserved/ignored
 
-##META_ENDPOINT_REP Command
----|---|---
+## META_ENDPOINT_REP Command
+
 Byte 	|Parameter| 	Description
+---|---|---
 0 		||Command sequence number
 1 	|META_ENDPOINT_REP| 	Report metadata information
 2 		||Cluster number
