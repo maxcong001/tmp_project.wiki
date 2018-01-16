@@ -8,6 +8,7 @@ This is a sloution for low cost IoT end node and gateway. The end node can pulgi
   - This is a [driver interface](https://github.com/maxcong001/tmp_project/wiki/driver-interface) for different RF chip. Different RF chip just need its own dirver follow the Interface. 
   - The stack should be used on both the gateway and the end node.     
   - The following picture shows the architecture of the mesh stack. 
+
 ![driver](https://maxcong001.github.io/tmp_project/images/mesh_network_driver.PNG)
 ## Gateway
 For gateway, it is based on Raspberry with docker install on it. 
@@ -23,7 +24,7 @@ For gateway, it is based on Raspberry with docker install on it.
 * every container shares the same Dirver container, it is easy development, just focus on the bussiness logic.
 * just need deploy the Docker image you need, it is easy development. For example, if you want a HTTP server and do not want to connect to the internet, just deploy the HTTP container. Or if you want to store the data local. Just deploy Database container.
 * Gateway containers picture.    
-
+![containers](http://www.congming.science/tmp_project/images/containers.PNG)
 ![containers](https://maxcong001.github.io/tmp_project/images/containers.PNG)    
 ## End node
 * low requirement for processor and use the mesh stack.
