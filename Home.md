@@ -22,6 +22,8 @@ For gateway, it is based on Raspberry with docker install on it.
   - ...
 * every container shares the same Dirver container, it is easy development, just focus on the bussiness logic.
 * just need deploy the Docker image you need, it is easy development. For example, if you want a HTTP server and do not want to connect to the internet, just deploy the HTTP container. Or if you want to store the data local. Just deploy Database container.
+* Gateway containers:
+![containers](https://maxcong001.github.io/tmp_project/images/containers.PNG)
 ## End node
 * low requirement for processor and use the mesh stack.
 * Hot plugin(replace broken part or insert other functional part)
