@@ -12,19 +12,19 @@ This is a sloution for low cost IoT end node and gateway. The end node can pulgi
 ![driver](https://maxcong001.github.io/tmp_project/images/mesh_network_driver.PNG)
 ## Gateway
 For gateway, it is based on Raspberry with docker install on it. 
-* For the North part, it provide different interface that can connect to the NOKIA IMPACT, AWS IoT, Azure IoT , Ali IoT(阿里云)…
-* For the South part, it connet to the end node using the mesh stack.
-* Gateway hold the whole logic of end node, it will tell the end node what to do.
-* Different part use different container:
+- For the North part, it provide different interface that can connect to the NOKIA IMPACT, AWS IoT, Azure IoT , Ali IoT(阿里云)…
+- For the South part, it connet to the end node using the mesh stack.
+- Gateway hold the whole logic of end node, it will tell the end node what to do.
+- Different part use different container:
   - software mesh stack container
   - bussiness logic container
   - Database container
   - Http container(optional, for off-line usage)
   - ...
-* every container shares the same Dirver container, it is easy development, just focus on the bussiness logic.
-* just need deploy the Docker image you need, it is easy development. For example, if you want a HTTP server and do not want to connect to the internet, just deploy the HTTP container. Or if you want to store the data local. Just deploy Database container.
-* Gateway containers picture.    
-![containers](http://www.congming.science/tmp_project/images/containers.PNG)
+- every container shares the same Dirver container, it is easy development, just focus on the bussiness logic.
+- just need deploy the Docker image you need, it is easy development. For example, if you want a HTTP server and do not want to connect to the internet, just deploy the HTTP container. Or if you want to store the data local. Just deploy Database container.
+- Gateway containers picture.    
+
 ![containers](https://maxcong001.github.io/tmp_project/images/containers.PNG)    
 ## End node
 * low requirement for processor and use the mesh stack.
