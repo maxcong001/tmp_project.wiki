@@ -145,11 +145,11 @@ Byte| 	Parameter |	Description
 2 		||Additional request flags
 3 		||Cluster number
 
-Cluster:
+Cluster:    
     0xFF: Return information for all Clusters. META_DEVICE_REP will be followed by META_CLUSTER_REP for all contained clusters. Flag 6b must be set
     0x00-0xFE: A valid cluster number
 
-Flags:
+Flags:   
     7b: Return information for all Endpoints (only if 0b set). Each META_CLUSTER_REP will be followed by META_ENDPOINT_REP for all contained endpoints
     6b: Return information for all Clusters
     0-6b: Reserved/ignored
@@ -174,10 +174,10 @@ Byte| 	Parameter| 	Description
 3 	||	Cluster number
 4 	||	Endpoint number
 
-Cluster:
+Cluster:   
     0x00-0xFE: A valid cluster number
 
-Flags:
+Flags:   
     7b: Return information for all Endpoints (only if 0b set)
     0-6b: Reserved/ignored
 
